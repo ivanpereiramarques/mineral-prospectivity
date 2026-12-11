@@ -1,0 +1,27 @@
+# Mineral Prospectivity
+
+[English](README.md)
+
+Mapeie favorabilidade mineral relativa com Random Forest binário, variáveis geofísicas, relevo e Landsat opcionais e pontos de ocorrência ou de referência 0/1.
+
+## Executar no Code Editor
+
+Abra um script novo no Code Editor da sua conta pessoal, selecione seu projeto Cloud registrado no Earth Engine, cole todo o conteúdo de [src/app.js](src/app.js) e clique em **Run**. O idioma inicial é inglês. Escolha **Português (Brasil)** no seletor. Confirmar a troca inicia uma nova sessão. Salve antes as amostras e saídas que deseja conservar.
+
+1. Confira o raster e a tabela de ferro do MS já preenchidos. Com permissão de leitura, use **Carregar raster e pontos indicados**. Para outro estudo, substitua os IDs ou informe pontos por CSV/GeoJSON.
+2. Confirme bandas, unidades, razões, área e grade. Escolha rótulos binários ou presenças com pseudoausências fora do buffer. Defina validação, semente e limiar.
+3. Clique em **Preparar variáveis e treinar**. Examine cobertura, contagens, importância, matriz e curva de limiares. Exporte o escore, as amostras e a configuração.
+
+## Método, resultados e dependências
+
+O RF original usa a resposta da classe 1 em MULTIPROBABILITY. Os negativos podem ser fornecidos ou sorteados em pixels válidos fora do buffer de todas as ocorrências. As opções são validação estratificada, espacial ou desativada. Os escores expressam favorabilidade relativa. Inferir probabilidade de depósito exige calibração independente.
+
+O exemplo conserva `projects/projetos-sgb-cprm/assets/MS/CompGeof1` e `projects/projetos-sgb-cprm/assets/MS/Ferro`. A leitura começa ao clicar em carregar. Confira b1 ASA, b2 SUSC, b3 CT, b4 K, b5 TH e b6 U com os metadados do levantamento. As permissões e as condições de redistribuição dos dados aguardam verificação.
+
+## Revisão local
+
+Edição pessoal `0.1.0-dev.1`, derivada da versão 1.2 do script. O inventário inclui o link do original, sua cópia íntegra e o SHA-256. A comparação local abrangeu métricas binárias nos limiares 0, 0,5 e 1, interpretação de razões geofísicas e entrada de pontos CSV. Execute `node --test tests/methods.cjs` nesta pasta. A validação autenticada de mapas e downloads está pendente. [Métodos e procedência](docs/methods.md)
+
+## Autor e citação
+
+Ivan Pereira Marques · [ORCID](https://orcid.org/0000-0001-7817-3831). O aplicativo deriva dos scripts da pesquisa de doutorado no Instituto de Geociências da Universidade de São Paulo. A licença do software e os identificadores de publicação serão definidos na revisão do autor. [Citação do software](CITATION.cff) · [Tese de doutorado](https://doi.org/10.11606/T.44.2023.tde-04082023-123631)
