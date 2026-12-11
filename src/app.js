@@ -1,6 +1,9 @@
 // Mineral Prospectivity | Ivan Pereira Marques | Google Earth Engine Code Editor
 // Paste this complete file into a new personal script. No external modules are required.
 var ENGLISH = {
+  "GeoTIFF com NoData → Drive": "GeoTIFF with NoData → Drive",
+  "Abra Tasks e clique em Run para gravar o GeoTIFF no seu Drive.": "Open Tasks and click Run to save the GeoTIFF to your Drive.",
+  "Falha ao preparar a exportação: ": "Could not prepare the export: ",
   "Selecione uma área para começar.": "Select an area to begin.",
   "Geofísica, relevo e imagens · Random Forest\nIvan Pereira Marques": "Geophysics, terrain and imagery · Random Forest\nIvan Pereira Marques",
   "1. Área de estudo (abrir/fechar)": "1. Study area (expand/collapse)",
@@ -289,7 +292,7 @@ var ENGLISH = {
   "Mais de 256 blocos. Reduza a área ou aumente o pixel e retreine.": "More than 256 tiles. Reduce the area or increase the pixel size and retrain.",
   " arquivo(s), ": " file(s), ",
   "RGB Byte + VALID (255 válido). Rampa congelada ao preparar.": "Byte RGB + VALID (255 valid). The ramp is fixed when the export is prepared.",
-  "Float32: configure -9999 como NoData.": "Float32. Set NoData to -9999.",
+  "Float32. Para o download direto, configure -9999 como NoData.": "Float32. For direct downloads, set NoData to -9999.",
   "Gerar arquivo ": "Generate file ",
   "Aguarde o link atual.": "Wait for the current link.",
   "Falha no arquivo ": "File error ",
@@ -336,6 +339,32 @@ function startApp(locale) {
   function translated(value) {
     return locale === "en" && Object.prototype.hasOwnProperty.call(ENGLISH, value) ? ENGLISH[value] : value;
   }
+  function addNoDataExport(panel, image, grid) {
+    if (typeof Export === 'undefined' || !Export.image || !Export.image.toDrive) return;
+    var button = ui.Button(translated('GeoTIFF com NoData → Drive'), function() {
+      var transform = grid.crs_transform;
+      var left = transform[2], top = transform[5];
+      var right = left + grid.dimensions[0] * transform[0];
+      var bottom = top + grid.dimensions[1] * transform[4];
+      try {
+        Export.image.toDrive({
+          image: image,
+          description: grid.name,
+          fileNamePrefix: grid.name,
+          region: ee.Geometry.Rectangle([left, bottom, right, top], grid.crs, false),
+          crs: grid.crs,
+          crsTransform: transform,
+          fileFormat: 'GeoTIFF',
+          formatOptions: {noData: -9999}
+        });
+        resultado.setValue(translated('Abra Tasks e clique em Run para gravar o GeoTIFF no seu Drive.'));
+      } catch (error) {
+        resultado.setValue(translated('Falha ao preparar a exportação: ') + error.message);
+      }
+    });
+    panel.add(button);
+  }
+
   function localizedSelect(options) {
     options.items = options.items.map(function(value) {
       var label = locale === "pt-BR" && value === "validacao" ? "validação" : translated(value);
@@ -435,7 +464,7 @@ function startApp(locale) {
       return;
     }
     invalidar(); limparDesenho();
-    areaAtual=ee.Geometry.Rectangle([w,s,e,n],'EPSG:4326',false);
+    areaAtual = ee.Geometry.BBox(w, s, e, n);
     dt.layers().add(ui.Map.GeometryLayer({geometries:[areaAtual],name:translated('Área de recorte'),color:'ff6600'}));
     infoArea.setValue(translated('Retângulo por coordenadas selecionado.'));
     mapa.centerObject(areaAtual);
@@ -1169,10 +1198,12 @@ function startApp(locale) {
      var valid=p.imagem.mask().reduce(ee.Reducer.min()).gt(0).multiply(255).unmask(0,false).toByte().rename('VALID');
      img=p.imagem.visualize({min:0,max:1,palette:cores}).unmask(0,false).addBands(valid);
     }else img=p.imagem.toFloat().unmask(-9999,false);
-    downloads.add(texto(total+translated(' arquivo(s), ')+c.crs+', pixel '+c.escala+' m. '+(visual?translated('RGB Byte + VALID (255 válido). Rampa congelada ao preparar.'):translated('Float32: configure -9999 como NoData.'))));
+    downloads.add(texto(total+translated(' arquivo(s), ')+c.crs+', pixel '+c.escala+' m. '+(visual?translated('RGB Byte + VALID (255 válido). Rampa congelada ao preparar.'):translated('Float32. Para o download direto, configure -9999 como NoData.'))));
     var ocupado=false;
     blocos.forEach(function(b,k){
      var row=ui.Panel(),links=ui.Panel(),nome='Geoapps_Favorabilidade_'+(visual?'cores':'escore')+'_'+(k+1);
+     var grid={name:nome,crs:c.crs,crs_transform:[c.escala,0,xmin+b.x*c.escala,0,-c.escala,ymax-b.y*c.escala],
+       dimensions:[b.w,b.h],format:'GEO_TIFF',filePerBand:false};
      var btn=ui.Button(translated('Gerar arquivo ')+(k+1),function(){
       if(id!==versao||req!==downloadReq)return;
       if(ocupado){erro(translated('Aguarde o link atual.'));return;}
@@ -1184,9 +1215,10 @@ function startApp(locale) {
        links.add(ui.Label({value:translated('BAIXAR ')+nome+'.tif',targetUrl:url,style:{color:'#1565c0'}}));
        erro(translated('Link pronto. Se necessário, renomeie o arquivo como indicado no link.'));
       }
-      try{img.getDownloadURL({name:nome,crs:c.crs,crs_transform:[c.escala,0,xmin+b.x*c.escala,0,-c.escala,ymax-b.y*c.escala],
-       dimensions:[b.w,b.h],format:'GEO_TIFF',filePerBand:false},pronto);}catch(ex){pronto(null,ex.message);}
-     });row.add(btn);row.add(links);downloads.add(row);
+      try{img.getDownloadURL(grid,pronto);}catch(ex){pronto(null,ex.message);}
+     });row.add(btn);
+     if(!visual) addNoDataExport(row,img,grid);
+     row.add(links);downloads.add(row);
     });
     erro(translated('Arquivos preparados. Gere os links sob demanda.'));
    });

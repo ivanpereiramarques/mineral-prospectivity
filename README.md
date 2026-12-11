@@ -12,15 +12,17 @@ Open a new script in your personal Earth Engine Code Editor and select your own 
 2. Confirm band aliases and units, predictor ratios, study area and processing grid. Choose binary point labels or occurrences with buffered pseudo-absences. Set validation, seed and threshold.
 3. Click **Prepare predictors and train**. Inspect the common coverage, sample counts, variable importance, confusion matrix and threshold curve. Export the numeric score, sample provenance and configuration.
 
+For a numeric GeoTIFF with embedded NoData, choose **GeoTIFF with NoData → Drive** for the required file or tile, then start the task under **Tasks → Run** in the Code Editor. The task uses the same Float32 pixels and aligned grid and writes `-9999` into the TIFF metadata. The direct download uses the same missing-pixel value. For an existing direct download, `gdal_translate -a_nodata -9999 input.tif output.tif` writes a tagged copy.
+
 ## Methods and outputs
 
 The original RF uses class 1 from MULTIPROBABILITY. Negative references can be supplied or sampled outside buffers around all occurrences on valid predictor pixels. The fit excludes validation samples. Splits may be stratified, spatial or disabled. Threshold curves describe the chosen sampling design. The score expresses relative favourability and would require independent calibration to estimate deposit probability.
 
-The two institutional asset IDs below are the original training example. The interface fills both fields at startup. Reading begins on a load action. Raster band aliases for the recognised source are b1 ASA, b2 SUSC, b3 CT, b4 K, b5 TH and b6 U. Review these assumptions against survey metadata. Input ownership does not select a quota project. Access permissions, current contents and redistribution terms have not been verified.
+The two institutional asset IDs below are the original training example. The interface fills both fields at startup. Reading begins on a load action. Raster band aliases for the recognised source are b1 ASA, b2 SUSC, b3 CT, b4 K, b5 TH and b6 U. Review these assumptions against survey metadata. Input ownership does not select a quota project. The personal account used for testing had read access. Each visitor needs permission to read the example assets. Redistribution terms still require review.
 
 ## Local review
 
-The personal edition is `0.1.0-dev.1`. The original snapshot identifies itself as version 1.2. The source archive, its SHA-256 and the dataset inventory are documented in [Methods and provenance](docs/methods.md). To repeat the offline comparison, run `node --test tests/methods.cjs` from this directory. Authenticated Earth Engine processing and export validation are pending.
+The personal edition is `0.1.0-dev.1`. The original snapshot identifies itself as version 1.2. The source archive, its SHA-256 and the dataset inventory are documented in [Methods and provenance](docs/methods.md). To repeat the offline comparison, run `node --test tests/methods.cjs` from this directory. The personal-project test confirmed coordinate selection, the six-band MS raster, 492 occurrence points and one exported score tile. The locally tagged copy preserved every score.
 
 ## Author and citation
 
