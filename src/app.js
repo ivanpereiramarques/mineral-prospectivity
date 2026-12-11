@@ -1172,7 +1172,7 @@ function startApp(locale) {
   saidas.add(ui.Button(translated('Configuração e bandas CSV'),function(){
    if(!exigirProduto())return;
    var p=produtoAtual,conf={};Object.keys(p.config).forEach(function(k){if(k!=='areaGeoJSON')conf[k]=p.config[k];});
-   conf.rampa=paleta.getValue();conf.versao_app='1.2';
+   conf.rampa=paleta.getValue();conf.versao_app='0.1.0';
    tabelaDownload(ee.FeatureCollection([ee.Feature(null,{configuracao_json:JSON.stringify(conf),metricas_json:JSON.stringify(p.metricas)})]),'CSV','Geoapps_configuracao');
   }));
   function planejarBlocos(w,h,lado){

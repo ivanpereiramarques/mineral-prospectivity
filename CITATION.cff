@@ -4,7 +4,7 @@ title: "Mineral Prospectivity"
 type: software
 license: GPL-3.0-only
 repository-code: "https://github.com/ivanpereiramarques/mineral-prospectivity"
-version: "0.1.0-dev.1"
+version: "0.1.0"
 authors:
   - family-names: "Marques"
     given-names: "Ivan Pereira"

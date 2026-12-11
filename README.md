@@ -22,7 +22,7 @@ The original training example reads `projects/projetos-sgb-cprm/assets/MS/CompGe
 
 ## Local review
 
-The personal edition is `0.1.0-dev.1`. The original snapshot identifies itself as version 1.2. The source archive, its SHA-256 and the dataset inventory are documented in [Methods and provenance](docs/methods.md). To repeat the offline comparison, run `node --test tests/methods.cjs` from this directory. The personal-project test confirmed coordinate selection, the six-band MS raster, 492 occurrence points and one exported score tile. The locally tagged copy preserved every score.
+The personal edition is `0.1.0`. The original snapshot identifies itself as version 1.2. The source archive, its SHA-256 and the dataset inventory are documented in [Methods and provenance](docs/methods.md). To repeat the offline comparison, run `node --test tests/methods.cjs` from this directory. The personal-project test confirmed coordinate selection, the six-band MS raster, 492 occurrence points and one exported score tile. The locally tagged copy preserved every score.
 
 ## Author and citation
 

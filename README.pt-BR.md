@@ -22,7 +22,7 @@ O exemplo conserva `projects/projetos-sgb-cprm/assets/MS/CompGeof1` e `projects/
 
 ## Revisão local
 
-Edição pessoal `0.1.0-dev.1`, derivada da versão 1.2 do script. O inventário inclui o link do original, sua cópia íntegra e o SHA-256. A comparação local abrangeu métricas binárias nos limiares 0, 0,5 e 1, interpretação de razões geofísicas e entrada de pontos CSV. Execute `node --test tests/methods.cjs` nesta pasta. O teste em projeto pessoal confirmou a seleção por coordenadas, o raster de seis bandas do MS, 492 pontos de ocorrência e um bloco de favorabilidade. A cópia com NoData gravado localmente preservou todos os escores. [Métodos e procedência](docs/methods.md)
+Edição pessoal `0.1.0`, derivada da versão 1.2 do script. O inventário inclui o link do original, sua cópia íntegra e o SHA-256. A comparação local abrangeu métricas binárias nos limiares 0, 0,5 e 1, interpretação de razões geofísicas e entrada de pontos CSV. Execute `node --test tests/methods.cjs` nesta pasta. O teste em projeto pessoal confirmou a seleção por coordenadas, o raster de seis bandas do MS, 492 pontos de ocorrência e um bloco de favorabilidade. A cópia com NoData gravado localmente preservou todos os escores. [Métodos e procedência](docs/methods.md)
 
 ## Autor e citação
 

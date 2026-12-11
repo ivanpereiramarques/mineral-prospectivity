@@ -1,0 +1,19 @@
+{
+  "title": "Mineral Prospectivity",
+  "version": "0.1.0",
+  "upload_type": "software",
+  "description": "Map relative mineral favourability using a binary Random Forest, geophysical predictors, optional terrain and Landsat variables, and occurrence or binary reference points.",
+  "creators": [
+    {
+      "name": "Marques, Ivan Pereira",
+      "orcid": "0000-0001-7817-3831"
+    }
+  ],
+  "license": "GPL-3.0-only",
+  "keywords": [
+    "Google Earth Engine",
+    "mineral prospectivity",
+    "Random Forest",
+    "geophysics"
+  ]
+}
