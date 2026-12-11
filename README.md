@@ -8,7 +8,7 @@ Map relative mineral favourability using a binary Random Forest, geophysical pre
 
 Open a new script in your personal Earth Engine Code Editor and select your own registered Cloud project. Paste the complete contents of [src/app.js](src/app.js) and click **Run**. English is the default. The language selector offers Brazilian Portuguese. Confirming a language change starts a fresh session. Save samples and downloads first.
 
-1. Review the prefilled Mato Grosso do Sul raster and iron occurrence table. If you have read permission, choose **Load the specified raster and points**. For your own study, replace the IDs or import CSV/GeoJSON points.
+1. Choose **Load the specified raster and points** to use the prefilled public Mato Grosso do Sul geophysical raster and iron occurrence table. For your own study, replace the IDs or import CSV/GeoJSON points.
 2. Confirm band aliases and units, predictor ratios, study area and processing grid. Choose binary point labels or occurrences with buffered pseudo-absences. Set validation, seed and threshold.
 3. Click **Prepare predictors and train**. Inspect the common coverage, sample counts, variable importance, confusion matrix and threshold curve. Export the numeric score, sample provenance and configuration.
 
@@ -18,7 +18,7 @@ For a numeric GeoTIFF with embedded NoData, choose **GeoTIFF with NoData → Dri
 
 The original RF uses class 1 from MULTIPROBABILITY. Negative references can be supplied or sampled outside buffers around all occurrences on valid predictor pixels. The fit excludes validation samples. Splits may be stratified, spatial or disabled. Threshold curves describe the chosen sampling design. The score expresses relative favourability and would require independent calibration to estimate deposit probability.
 
-The two institutional asset IDs below are the original training example. The interface fills both fields at startup. Reading begins on a load action. Raster band aliases for the recognised source are b1 ASA, b2 SUSC, b3 CT, b4 K, b5 TH and b6 U. Review these assumptions against survey metadata. Input ownership does not select a quota project. The personal account used for testing had read access. Each visitor needs permission to read the example assets. Redistribution terms still require review.
+The original training example reads `projects/projetos-sgb-cprm/assets/MS/CompGeof1` and `projects/projetos-sgb-cprm/assets/MS/Ferro` directly when you load it. Raster band aliases for the recognised source are b1 ASA, b2 SUSC, b3 CT, b4 K, b5 TH and b6 U. Review these assumptions against survey metadata. Both assets grant public read access in Earth Engine. You can train on them from your own registered project without an individual access request. Terms for redistributing copies of the data still require review.
 
 ## Local review
 

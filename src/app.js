@@ -300,7 +300,7 @@ var ENGLISH = {
   "Arquivos preparados. Gere os links sob demanda.": "Files prepared. Generate links as needed.",
   "Preparar GeoTIFF / blocos": "Prepare GeoTIFF / tiles",
   "Fontes: Assets fornecidos pelo usuário; USGS Landsat C2 L2 e SRTM. Geofísica: confira unidades, NoData e processamento antes de modelar. Limites interativos são deste app, não quotas universais do GEE.": "Sources include user-supplied assets, USGS Landsat Collection 2 Level-2 and SRTM. Check geophysical units, NoData and processing history before modelling. Interactive limits apply to this app.",
-  "Os campos trazem o exemplo de ferro do MS. Use apenas assets que você tem permissão para ler. Confira as bandas e unidades antes do treino.": "The fields contain the Mato Grosso do Sul iron example. Use assets you have permission to read. Check band meanings and units before training.",
+  "O raster geofísico e os pontos de ferro do MS têm leitura pública. Clique em Carregar raster e pontos indicados para usar o exemplo. Confira as bandas e unidades antes do treino.": "The Mato Grosso do Sul geophysical raster and iron occurrence points are publicly readable. Click Load the specified raster and points to use the example. Check band meanings and units before training.",
   "Carregar raster e pontos indicados": "Load the specified raster and points"
 };
 
@@ -1229,7 +1229,7 @@ function startApp(locale) {
   mapa.add(resultado);
   painel.add(texto(translated('Fontes: Assets fornecidos pelo usuário; USGS Landsat C2 L2 e SRTM. Geofísica: confira unidades, NoData e processamento antes de modelar. Limites interativos são deste app, não quotas universais do GEE.')));
   var fonteInicial=adicionarFonte(PADRAO_GEOF);
-  geofPainel.add(texto(translated('Os campos trazem o exemplo de ferro do MS. Use apenas assets que você tem permissão para ler. Confira as bandas e unidades antes do treino.')));
+  geofPainel.add(texto(translated('O raster geofísico e os pontos de ferro do MS têm leitura pública. Clique em Carregar raster e pontos indicados para usar o exemplo. Confira as bandas e unidades antes do treino.')));
   geofPainel.add(ui.Button(translated('Carregar raster e pontos indicados'),function(){
     carregarFonte(fonteInicial,true);
     carregarPontos();

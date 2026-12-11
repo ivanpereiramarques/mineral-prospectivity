@@ -8,7 +8,7 @@ Mapeie favorabilidade mineral relativa com Random Forest binário, variáveis ge
 
 Abra um script novo no Code Editor da sua conta pessoal, selecione seu projeto Cloud registrado no Earth Engine, cole todo o conteúdo de [src/app.js](src/app.js) e clique em **Run**. O idioma inicial é inglês. Escolha **Português (Brasil)** no seletor. Confirmar a troca inicia uma nova sessão. Salve antes as amostras e saídas que deseja conservar.
 
-1. Confira o raster e a tabela de ferro do MS já preenchidos. Com permissão de leitura, use **Carregar raster e pontos indicados**. Para outro estudo, substitua os IDs ou informe pontos por CSV/GeoJSON.
+1. Clique em **Carregar raster e pontos indicados** para usar o raster geofísico e a tabela de ocorrências de ferro de Mato Grosso do Sul. Os dois caminhos já vêm preenchidos. Para outro estudo, substitua os IDs ou informe pontos por CSV/GeoJSON.
 2. Confirme bandas, unidades, razões, área e grade. Escolha rótulos binários ou presenças com pseudoausências fora do buffer. Defina validação, semente e limiar.
 3. Clique em **Preparar variáveis e treinar**. Examine cobertura, contagens, importância, matriz e curva de limiares. Exporte o escore, as amostras e a configuração.
 
@@ -18,7 +18,7 @@ Para gerar um GeoTIFF numérico com NoData gravado no arquivo, escolha **GeoTIFF
 
 O RF original usa a resposta da classe 1 em MULTIPROBABILITY. Os negativos podem ser fornecidos ou sorteados em pixels válidos fora do buffer de todas as ocorrências. As opções são validação estratificada, espacial ou desativada. Os escores expressam favorabilidade relativa. Inferir probabilidade de depósito exige calibração independente.
 
-O exemplo conserva `projects/projetos-sgb-cprm/assets/MS/CompGeof1` e `projects/projetos-sgb-cprm/assets/MS/Ferro`. A leitura começa ao clicar em carregar. Confira b1 ASA, b2 SUSC, b3 CT, b4 K, b5 TH e b6 U com os metadados do levantamento. As permissões e as condições de redistribuição dos dados aguardam verificação.
+O exemplo conserva `projects/projetos-sgb-cprm/assets/MS/CompGeof1` e `projects/projetos-sgb-cprm/assets/MS/Ferro`. A leitura começa ao clicar em carregar. Confira b1 ASA, b2 SUSC, b3 CT, b4 K, b5 TH e b6 U com os metadados do levantamento. Os dois assets têm leitura pública no Earth Engine. Você pode usá-los para treinar o modelo no seu projeto registrado, sem solicitar acesso individual. As condições para redistribuição de cópias dos dados ainda precisam ser verificadas.
 
 ## Revisão local
 
